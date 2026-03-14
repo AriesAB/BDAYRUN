@@ -33,7 +33,7 @@ function dayOfWeek(dateStr: string): string {
 }
 
 export default function LogPage() {
-  const { profileId, plan, logs, setLogs, partnerName } = useProfile();
+  const { profileId, plan, logs, setLogs, refreshLogs, partnerName } = useProfile();
   const { showToast } = useToast();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -132,6 +132,8 @@ export default function LogPage() {
       showToast('Save failed. Try again.');
     } else {
       showToast('Logged.');
+      // Refresh from Supabase to replace temp IDs with real data
+      await refreshLogs();
     }
   }
 

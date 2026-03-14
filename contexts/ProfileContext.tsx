@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
 import { DailyLog } from '@/lib/supabase';
 import { PlanDay } from '@/data/plan';
 import { ProfileId } from '@/lib/constants';
@@ -43,6 +43,13 @@ export function ProfileProvider({
   onRefresh,
 }: ProfileProviderProps) {
   const [logs, setLogs] = useState<DailyLog[]>(initialLogs);
+
+  // Sync when initialLogs changes (e.g. after fetch completes in layout)
+  useEffect(() => {
+    if (initialLogs.length > 0) {
+      setLogs(initialLogs);
+    }
+  }, [initialLogs]);
 
   const refreshLogs = useCallback(async () => {
     const fresh = await onRefresh();
