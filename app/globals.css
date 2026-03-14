@@ -1,26 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
+/* ─── Brand CSS Custom Properties ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Foundation */
+  --c-deep: #08090C;
+  --c-base: #0F1117;
+  --c-surface: #171A22;
+  --c-elevated: #1E2129;
+  --c-border-s: #252830;
+  --c-border: #2F333D;
+
+  /* Text */
+  --c-text-1: #E8E3DA;
+  --c-text-2: #8A857D;
+  --c-text-3: #5C5850;
+
+  /* Accent — default (Aries gold, overridden per profile) */
+  --c-accent: #C9A84C;
+  --c-accent-m: #9E8440;
+  --c-accent-d: #6B5A2E;
+
+  /* Semantic */
+  --c-sage: #5A8F6B;
+  --c-sage-d: #2A3E30;
+  --c-sage-dd: #1a3a20;
+  --c-amber: #C4842E;
+  --c-amber-d: #3D2E15;
+  --c-crimson: #A83B3B;
+  --c-crimson-d: #3A1A1A;
+  --c-steel: #5A809B;
+  --c-steel-d: #1a2530;
+  --c-violet: #7B6B9E;
+  --c-violet-d: #2A2438;
+
+  /* Radius system */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 9999px;
 }
 
+/* ─── Profile-specific accent overrides ─── */
+[data-profile="aries"] {
+  --c-accent: #C9A84C;
+  --c-accent-m: #9E8440;
+  --c-accent-d: #6B5A2E;
+}
+
+[data-profile="jonel"] {
+  --c-accent: #C27D52;
+  --c-accent-m: #9A6442;
+  --c-accent-d: #4D3221;
+}
+
+/* ─── Tailwind v4 theme mapping (inline = stays dynamic) ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Foundation */
+  --color-deep: var(--c-deep);
+  --color-base: var(--c-base);
+  --color-surface: var(--c-surface);
+  --color-elevated: var(--c-elevated);
+  --color-border-s: var(--c-border-s);
+
+  /* Text */
+  --color-text-1: var(--c-text-1);
+  --color-text-2: var(--c-text-2);
+  --color-text-3: var(--c-text-3);
+
+  /* Accent */
+  --color-accent: var(--c-accent);
+  --color-accent-m: var(--c-accent-m);
+  --color-accent-d: var(--c-accent-d);
+
+  /* Semantic */
+  --color-sage: var(--c-sage);
+  --color-sage-d: var(--c-sage-d);
+  --color-amber: var(--c-amber);
+  --color-amber-d: var(--c-amber-d);
+  --color-crimson: var(--c-crimson);
+  --color-crimson-d: var(--c-crimson-d);
+  --color-steel: var(--c-steel);
+  --color-violet: var(--c-violet);
+  --color-violet-d: var(--c-violet-d);
+
+  /* Fonts */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base resets ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--c-deep);
+  color: var(--c-text-1);
+  font-family: "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Noise texture overlay ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Hide scrollbar but keep scroll */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--c-accent-m);
+  outline-offset: 2px;
+}
+
+/* Progress bar animation */
+.progress-fill {
+  transition: width 0.5s ease-out;
+}
+
+/* Chart bar animation */
+.chart-bar {
+  transition: height 0.4s ease-out;
+}
+
+/* Chevron rotation */
+.chevron-open {
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+}
+.chevron-closed {
+  transform: rotate(0deg);
+  transition: transform 0.15s ease;
+}
+
+/* ─── Cinematic micro-interactions ─── */
+
+/* Magnetic button — weighted hover with physical press */
+.btn-magnetic {
+  transition: transform 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color 150ms ease,
+              border-color 150ms ease;
+  will-change: transform;
+}
+.btn-magnetic:hover {
+  transform: scale(1.03);
+}
+.btn-magnetic:active {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+}
+
+/* Sliding background CTA — accent fill sweeps from left on hover */
+.btn-slide {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--c-accent-m);
+  transform: translateX(-100%);
+  transition: transform 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: -1;
+}
+.btn-slide:hover::before {
+  transform: translateX(0);
+}
+
+/* Link lift — subtle translateY for interactive elements */
+.link-lift {
+  transition: transform 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              color 150ms ease,
+              opacity 150ms ease;
+  will-change: transform;
+}
+.link-lift:hover {
+  transform: translateY(-1px);
+}
+.link-lift:active {
+  transform: translateY(0px);
+  transition-duration: 80ms;
+}
+
+/* Header switch button — lift + elevated bg */
+.header-switch {
+  transition: transform 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color 150ms ease,
+              border-color 150ms ease;
+}
+.header-switch:hover {
+  transform: translateY(-1px);
+  background-color: var(--c-elevated) !important;
 }
